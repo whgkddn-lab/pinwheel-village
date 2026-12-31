@@ -1,7 +1,7 @@
 // 마을과 숲의 땅. 땅바닥은 그림 한 장으로 칠하고 그 위에 물건을 세운다.
 import * as T from 'three';
-import { Kit, box, sph, cyl, roundTree, pine, rock, bush, rnd, bigMill, makeObj, crop, mat, tor, cone } from './models.js?v=4';
-import { OBJ, MAPS, CROPS } from './data.js?v=4';
+import { Kit, box, sph, cyl, roundTree, pine, rock, bush, rnd, bigMill, makeObj, crop, mat, tor, cone } from './models.js?v=5';
+import { OBJ, MAPS, CROPS } from './data.js?v=5';
 export const VW = 28, VD = 24, TS = 2, FW = 26;
 export let MAP = MAPS.forest, FD = MAP.length, mapId = 'forest'; export const setMap = id => { mapId = id; MAP = MAPS[id]; FD = MAP.length; };
 export const v2w = (cx, cz, w = 1, d = 1) => [cx + w / 2 - VW / 2, cz + d / 2 - VD / 2];
@@ -30,14 +30,14 @@ export function village(S) {
   const wave = (y, col, z0, ph) => { const m = new T.Mesh(new T.PlaneGeometry(80, 40, 60, 1).rotateX(-Math.PI / 2), new T.MeshLambertMaterial({ color: col, transparent: true, opacity: ph ? .95 : .9 })); m.position.set(0, y, z0 + 20); m.userData.w = ph; g.add(m); return m; };
   const w1 = wave(.02, '#f4fffb', 15.4, 0), w2 = wave(.035, '#62cbd8', 15.75, .5), w3 = wave(.045, '#43b1cf', 18.5, 1.1);
   const mill = bigMill(); mill.position.set(0, 0, -10); g.add(mill);
-  const occ = (x, z) => x < -13.6 || x > 13.6 && Math.abs(z) > 1.3 || z < -11.6 || z > 14.6 || Math.hypot(x, z + 10) < 1.9;
+  const occ = (x, z) => x < -13.6 || x > 13.6 && Math.abs(z) > 1.3 || z < -11.6 || z > 14.6 || Math.hypot(x, z + 10) < 1.9 || Math.abs(x - 2.5) < 1.1 && Math.abs(z + 7.9) < .75;
   g.add(tufts(420, i => { const x = (R() - .5) * 28, z = R() * 25 - 12.4; return Math.hypot(x, z + 6.2) < 4 || (Math.abs(z) < 1.6 && x > 2) ? null : [x, z]; }));
   const me = { g, mill, occ, objs: new Map(), solids: [], refresh() { // 놓은 물건을 저장 자료와 맞춘다
       const keep = new Set(); this.solids = [];
       for (const o of S.objs) { const D = OBJ[o.k], w = o.r % 2 ? D.d : D.w, d = o.r % 2 ? D.w : D.d, [x, z] = v2w(o.x, o.z, w, d), key = o.id + o.k; keep.add(key); let m = this.objs.get(key); if (!m) { m = makeObj(o.k, o.id); m.userData.o = o; this.objs.set(key, m); g.add(m); } m.userData.o = o; m.position.set(x, 0, z); m.rotation.y = -o.r * Math.PI / 2;
         if (o.k === 'plot') { const st = o.c ? (o.st >= CROPS[o.c].days ? 9 : o.st) : -1, q = o.c + st + !!o.wet; if (m.userData.q !== q) { m.userData.q = q; const old = m.getObjectByName('crop'); old && dispose(old); if (o.c) { const n = crop(o.c, st); n.name = 'crop'; m.add(n); } m.children[0].material = o.wet ? wetMat : mat; } }
         else if (o.k === 'arch') { const sx = o.r % 2 ? 0 : 1.2, sz = o.r % 2 ? 1.2 : 0; this.solids.push([x - sx, z - sz, .15, .15], [x + sx, z + sz, .15, .15]); }
-        else if (!D.flat) { const small = { tree: .22, lamp: .2, pin: .1 }[o.k]; this.solids.push([x, z, small || w / 2 - .12, small || d / 2 - .12]); } }
+        else if (!D.flat) { const small = { tree: .22, startree: .22, lamp: .2, pin: .1 }[o.k]; this.solids.push([x, z, small || w / 2 - .12, small || d / 2 - .12]); } }
       for (const [key, m] of this.objs) if (!keep.has(key)) { dispose(m); this.objs.delete(key); }
       for (const d of S.debris) { const key = 'd' + d.id; if (!d.gone && !this.objs.has(key)) { const k = new Kit(); if (d.k === 'weed') { bush(k, 0, 0, .75); k.add(cone(5), '#7cae4c', [.1, .5, .1], [.09, .6, .09], [.1, 0, .2]); k.add(cone(5), '#7cae4c', [-.15, .5, 0], [.09, .55, .09], [0, 0, -.2]); } if (d.k === 'stump') { k.add(cyl(.86, 12), '#94623f', [0, .22, 0], [.4, .45, .4]); k.add(cyl(1, 12), '#e6c08c', [0, .45, 0], [.33, .03, .33]); } if (d.k === 'stone') rock(k, 0, 0, .75, d.id); const m = k.build(); const [x, z] = v2w(d.x, d.z); m.position.set(x, 0, z); m.userData.d = d; g.add(m); this.objs.set(key, m); } if (!d.gone) { const [x, z] = v2w(d.x, d.z); this.solids.push([x, z, .3, .3]); } else if (this.objs.has(key)) { dispose(this.objs.get(key)); this.objs.delete(key); } } },
     solid(x, z, r) { if (occ(x, z)) return true; for (const [a, b, w, d] of this.solids) { const dx = Math.max(0, Math.abs(x - a) - w), dz = Math.max(0, Math.abs(z - b) - d); if (dx * dx + dz * dz < r * r) return true; } return false; },
