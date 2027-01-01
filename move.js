@@ -1,9 +1,9 @@
 // 이사하기: 하던 마을을 다른 휴대폰이나 브라우저로 옮긴다. 가족은 저절로 맡겨 둔 것을 찾아오고, 누구나 파일이나 글자로도 옮길 수 있다
-import { OBJ, ITEMS } from './data.js?v=13';
-import { HERO } from './heroes.js?v=13';
-import { sfx } from './audio.js?v=13';
-import * as store from './save.js?v=13';
-import * as family from './family.js?v=13';
+import { OBJ, ITEMS } from './data.js?v=14';
+import { HERO } from './heroes.js?v=14';
+import { sfx } from './audio.js?v=14';
+import * as store from './save.js?v=14';
+import * as family from './family.js?v=14';
 const $ = s => document.querySelector(s); let G, title = false; export const init = g => { G = g; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), row = (t, d, b) => `<div class="row"><div><b>${t}</b><small>${d}</small></div><div class="eq">${b}</div></div>`, btn = (id, t, hot) => `<button id="${id}"${hot ? ' class="on"' : ''}>${t}</button>`;
 const show = (t, h) => { G.panel(t, [{ html: h }], () => { family.drop4(); if (title) G.titleScene(); }); $('#card').querySelectorAll('input,textarea').forEach(e => { e.onkeydown = e.onkeyup = q => q.stopPropagation(); }); }, on = (id, fn) => { const b = $('#' + id); if (b) b.onclick = () => { sfx('tap'); fn(b); }; };

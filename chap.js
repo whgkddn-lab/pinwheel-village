@@ -1,12 +1,12 @@
 // 2장부터 5장까지의 진행을 하나로 묶어 main.js에 건넨다
-import * as reef from './reef.js?v=13';
-import * as vale from './vale.js?v=13';
-import * as snow from './snow.js?v=13';
-import * as deep from './deep.js?v=13';
-import * as town from './town.js?v=13';
+import * as reef from './reef.js?v=14';
+import * as vale from './vale.js?v=14';
+import * as snow from './snow.js?v=14';
+import * as deep from './deep.js?v=14';
+import * as town from './town.js?v=14';
 let G; const V = m => vale.isVale(m), N = m => snow.isSnow(m), D = m => deep.isDeep(m), ALL = [reef, vale, snow, deep];
 export { town };
-export { TALK } from './reefdata.js?v=13';
+export { TALK } from './reefdata.js?v=14';
 export const freshReef = () => ({ ...reef.freshReef(), ...vale.freshVale(), ...snow.freshSnow(), ...deep.freshDeep() }), isSea = m => reef.isSea(m) || V(m) || N(m) || D(m), isVale = V, isSnow = N, isDeep = D, under = deep.under, horn = deep.horn, melody = deep.melody, rideActs = deep.rideActs, soft = deep.soft, WH = deep.WH, isSub = m => ['canal', 'tide', 'cliff', 'shrine', 'lake', 'obs', 'slope', 'wreck', 'palace'].includes(m), charm = reef.charm, tea = vale.tea, hook = vale.hook, ember = snow.ember, onIce = snow.onIce, spa = snow.spa, dig = reef.dig, walled = reef.walled, shield = reef.shield, target = vale.target;
 export const isKind = k => reef.isKind(k) || vale.isKind(k) || snow.isKind(k) || deep.isKind(k), isMid = k => reef.isMid(k) || vale.isMid(k) || snow.isMid(k) || deep.isMid(k), mesh = k => reef.mesh(k) || vale.mesh(k) || snow.mesh(k) || deep.mesh(k);
 const of = f => deep.isKind(f.k) ? deep : snow.isKind(f.k) ? snow : vale.isKind(f.k) ? vale : reef;

@@ -1,9 +1,9 @@
 // 집 안, 하늘길, 새 물건의 모양
 import * as T from 'three';
-import { Kit, box, sph, cyl, cone, tor, half, cap, mat, makeObj, OBJM, sails, rock, roundTree, pine, snowpine, porong, palm, coralM } from './models.js?v=13';
-import { OBJ } from './data.js?v=13';
-import { WALLS, FLOORS, ROOMS, FISH } from './lifedata.js?v=13';
-import { v2w, dispose, VW, VD } from './world.js?v=13';
+import { Kit, box, sph, cyl, cone, tor, half, cap, mat, makeObj, OBJM, sails, rock, roundTree, pine, snowpine, porong, palm, coralM } from './models.js?v=14';
+import { OBJ } from './data.js?v=14';
+import { WALLS, FLOORS, ROOMS, FISH } from './lifedata.js?v=14';
+import { v2w, dispose, VW, VD } from './world.js?v=14';
 const W1 = '#c98f5a', W2 = '#94623f', CR = '#fff6e4', ST = '#b4bbc0', legs = (k, w, d, h, c = W2) => [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => k.add(box(.12, h, .12, .04), c, [a * w, h / 2, b * d]));
 const bed = (k, w, c1, c2, head) => { k.add(box(w, .3, 1.8, .1), head, [0, .25, 0]); k.add(box(w - .12, .24, 1.7, .11), '#fff', [0, .46, .02]); k.add(box(w - .06, .22, 1.15, .11), c1, [0, .52, .33]); k.add(box(w - .04, .1, .2, .05), c2, [0, .6, -.2]); k.add(box(w, .85, .16, .08), head, [0, .5, -.88]); };
 export const rug = (w, d, c) => k => { k.add(box(w - .1, .04, d - .1, .02), c[0], [0, .02, 0]); k.add(box(w - .4, .05, d - .4, .02), c[1], [0, .025, 0]); };

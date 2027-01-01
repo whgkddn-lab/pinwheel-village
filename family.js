@@ -1,11 +1,12 @@
 // 가족 마을: 최대 열 명. 놀러 가기, 편지와 선물, 함께 짓는 바람탑, 낚시 대회, 특산물, 사진관
-import { ITEMS, CROPS, OBJ } from './data.js?v=13';
-import { PRICE, FISH, OUTFIT } from './lifedata.js?v=13';
-import { Kit, box, cyl, sph, cone, tor, person, sails } from './models.js?v=13';
-import { v2w } from './world.js?v=13';
-import { HERO, wear, art } from './heroes.js?v=13';
-import { sfx } from './audio.js?v=13';
-import * as store from './save.js?v=13';
+import { PET } from './petdata.js?v=14';
+import { ITEMS, CROPS, OBJ } from './data.js?v=14';
+import { PRICE, FISH, OUTFIT } from './lifedata.js?v=14';
+import { Kit, box, cyl, sph, cone, tor, person, sails } from './models.js?v=14';
+import { v2w } from './world.js?v=14';
+import { HERO, wear, art } from './heroes.js?v=14';
+import { sfx } from './audio.js?v=14';
+import * as store from './save.js?v=14';
 const M = Math, PI = M.PI, $ = s => document.querySelector(s); let G; export const init = g => { G = g; };
 const KEY = 'AIzaSyDa4qleWnKyQmgZFODDxSNsBHLs_x5JUJY', URL_ = 'https://pinwheel-village-default-rtdb.asia-southeast1.firebasedatabase.app', MEM = 'pinwheel-family', MAX = 10;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), won = n => `${M.round(n).toLocaleString('ko')}냥`;
@@ -25,7 +26,7 @@ async function db(m, p, b, q = '') { const t = await auth(), r = await fetch(`${
 const F = p => `fam/${me.code}/${p}`, NET = '가족 저장소에 닿지 못했어요. 인터넷을 확인하고 다시 해 주세요';
 const week = (b = 0) => 'w' + (M.floor((M.floor((Date.now() + 324e5) / 864e5) + 3) / 7) - b);
 // 마을 모습만 추려서 올린다. 가방이나 돈은 올리지 않는다
-const snap = S => JSON.stringify({ objs: S.objs.map(o => ({ id: o.id, k: o.k, x: o.x, z: o.z, r: o.r, ...(o.lv ? { lv: o.lv } : {}), ...(o.c ? { c: o.c, st: o.st } : {}) })), debris: S.debris.filter(d => d.gone).map(d => [d.x, d.z]), land: S.land || {}, season: S.season | 0, warm: M.floor(S.warm), day: S.day, nb: Object.fromEntries(Object.entries(S.nb).map(([k, n]) => [k, n.s])), f: Object.fromEntries(['boss', 'octo', 'reef', 'vale', 'snow', 'imug', 'bear'].map(k => [k, S.f[k] ? 1 : 0])) });
+const snap = S => JSON.stringify({ objs: S.objs.map(o => ({ id: o.id, k: o.k, x: o.x, z: o.z, r: o.r, ...(o.lv ? { lv: o.lv } : {}), ...(o.c ? { c: o.c, st: o.st } : {}) })), debris: S.debris.filter(d => d.gone).map(d => [d.x, d.z]), land: S.land || {}, season: S.season | 0, warm: M.floor(S.warm), day: S.day, pets: (S.pets || []).map(p => [p.k, p.n]), nb: Object.fromEntries(Object.entries(S.nb).map(([k, n]) => [k, n.s])), f: Object.fromEntries(['boss', 'octo', 'reef', 'vale', 'snow', 'imug', 'bear'].map(k => [k, S.f[k] ? 1 : 0])) });
 const look = S => JSON.stringify({ w: S.who || 'naru', o: S.fit?.o || 'travel', a: S.fit?.a || 'none', d: S.day, h: M.floor(S.warm), fl: on() && champ?.u === me.uid ? 1 : 0 });
 const read = s => { try { return JSON.parse(s) || {}; } catch { return {}; } };
 async function up(S, force) { const v = snap(S), l = look(S); if (!force && (v + l === sent || Date.now() - lastUp < 6e4)) return; lastUp = Date.now(); if (v.length > 90000) return; await db('PATCH', F(''), { [`v/${me.uid}`]: v, [`m/${me.uid}`]: { n: me.n, name: me.name, look: l, t: Date.now() } }); sent = v + l; }
@@ -59,7 +60,7 @@ export function enterVillage() { yard = null; host = null; dressYard(); if (!vis
 // ---------- 놀러 가기 ----------
 let visit = null, own = null, host = null; export const visiting = () => visit, mine = () => own || G.S;
 async function go(u) { const m = members[u]; G.leaveMenu(); await G.fade(true, `${esc(m.name)}네 마을로 가는 중`); let v; try { v = read(await db('GET', F(`v/${u}`))); } catch { } if (!Array.isArray(v?.objs) || !v.objs.some(o => o.k === 'home')) { await G.fade(false); return G.toast(v ? '아직 마을 모습이 올라오지 않았어요. 그 집에서 게임을 한 번 열면 갈 수 있어요' : NET); }
-  const S = G.S, g = G.fresh(); own = S; G.save(); own = S; visit = u; const int = (x, a, b) => M.max(a, M.min(b, x | 0)); Object.assign(g, { who: S.who, fit: S.fit, inv: S.inv, own: S.own, hp: S.hp, t: M.min(S.t, 16), started: 1, dif: S.dif, wing: 0, rod: 0, tools: { ...S.tools }, sk: S.sk, eq: S.eq, noTurn: S.noTurn, warm: int(v.warm, 0, 9999), day: int(v.day, 1, 99999), season: int(v.season, 0, 3), objs: v.objs.filter(o => OBJ[o?.k] && !OBJ[o.k].in && Number.isInteger(o.x) && Number.isInteger(o.z)).slice(0, 900).map(o => ({ id: o.id | 0, k: o.k, x: o.x, z: o.z, r: int(o.r, 0, 3), ...(o.lv ? { lv: int(o.lv, 0, 3) } : {}), ...(CROPS[o.c] ? { c: o.c, st: int(o.st, 0, 99) } : {}) })), land: {} });
+  const S = G.S, g = G.fresh(); own = S; G.save(); own = S; visit = u; const int = (x, a, b) => M.max(a, M.min(b, x | 0)); Object.assign(g, { who: S.who, fit: S.fit, inv: S.inv, own: S.own, hp: S.hp, t: M.min(S.t, 16), started: 1, dif: S.dif, wing: 0, rod: 0, tools: { ...S.tools }, sk: S.sk, eq: S.eq, noTurn: S.noTurn, warm: int(v.warm, 0, 9999), day: int(v.day, 1, 99999), season: int(v.season, 0, 3), pets: (Array.isArray(v.pets) ? v.pets : []).filter(p => PET[p?.[0]]).slice(0, 8).map(([k, n], i) => ({ id: i + 1, k, n: String(n).slice(0, 6), fr: 0 })), pw: null, objs: v.objs.filter(o => OBJ[o?.k] && !OBJ[o.k].in && Number.isInteger(o.x) && Number.isInteger(o.z)).slice(0, 900).map(o => ({ id: o.id | 0, k: o.k, x: o.x, z: o.z, r: int(o.r, 0, 3), ...(o.lv ? { lv: int(o.lv, 0, 3) } : {}), ...(CROPS[o.c] ? { c: o.c, st: int(o.st, 0, 99) } : {}) })), land: {} });
   for (const k in v.land || {}) if (/^-?\d{1,2},\d{1,2}$/.test(k) && 'gs~bBc'.includes(v.land[k]) && v.land[k].length === 1) g.land[k] = v.land[k]; const gone = new Set((v.debris || []).map(String)); g.debris.forEach(d => { if (gone.has([d.x, d.z] + '')) d.gone = 1; }); for (const k in g.nb) g.nb[k].s = int(v.nb?.[k], 0, 2); Object.assign(g.f, v.f || {}, { landok: 1, shop: 1, planted: 1 });
   G.swap(g); G.load('village'); G.P.x = 9.5; G.P.z = .4; await G.wait(300); await G.fade(false); G.hud(); const gift = S.vis?.[u] !== S.day; if (gift) { (S.vis ??= {})[u] = S.day; db('POST', F(`mail/${u}`), { f: me.uid, n: me.name, x: '마을에 놀러 왔다 갔어요!', g: '{}', t: Date.now() }).catch(() => { }); } G.toast(`${m.name}네 마을이에요. 주인에게 말을 걸어 보세요`); }
 export async function back() { if (!visit) return; await G.fade(true, '우리 마을로 돌아가는 중'); const S = own; visit = null; own = null; host = null; G.swap(S); G.load('village'); await G.wait(250); await G.fade(false); G.save(); }

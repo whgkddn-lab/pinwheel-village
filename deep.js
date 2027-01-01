@@ -1,13 +1,13 @@
 // 5장 '아틀란티스'의 진행: 소용돌이, 메아리 소라, 물살, 종과 노래 조개, 새 적과 우두머리
 import * as T from 'three';
-import { ITEMS, CROPS, OBJ, NB } from './data.js?v=13';
-import { DEEP, DEEPNB } from './deepdata.js?v=13';
-import { coralM, Kit, sph, half, cyl, cone, tor, box, cap, OBJM } from './models.js?v=13';
-import { t2w, w2t, v2w, dispose, FD } from './world.js?v=13';
-import { sfx, note } from './audio.js?v=13';
-import { charm } from './reef.js?v=13';
-import { wave } from './vale.js?v=13';
-import * as town from './town.js?v=13';
+import { ITEMS, CROPS, OBJ, NB } from './data.js?v=14';
+import { DEEP, DEEPNB } from './deepdata.js?v=14';
+import { coralM, Kit, sph, half, cyl, cone, tor, box, cap, OBJM } from './models.js?v=14';
+import { t2w, w2t, v2w, dispose, FD } from './world.js?v=14';
+import { sfx, note } from './audio.js?v=14';
+import { charm } from './reef.js?v=14';
+import { wave } from './vale.js?v=14';
+import * as town from './town.js?v=14';
 let G; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), lerp = (a, b, t) => a + (b - a) * t, ang = (a, b) => { let d = (a - b) % 6.2832; return d > PI ? d - 6.2832 : d < -PI ? d + 6.2832 : d; };
 const BUB = ['#fff', '#d8f8ff', '#9fe8f5'], GOLD = '#ffd166', PEARL = '#fff4fa', AQ = '#7fe0d8', SAND = '#f0e2c0', nbN = id => G.S.nb[id].s;
 export const freshDeep = () => ({ dwall: [], ...town.freshTown() });

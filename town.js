@@ -1,11 +1,11 @@
 // 아틀란티스: 바닷속 도시. 물건을 놓아 빛남을 올리면 주민이 찾아오고, 우리 마을과 바다 문으로 이어진다
 import * as T from 'three';
-import { ITEMS, OBJ } from './data.js?v=13';
-import { FOLK, SHINE } from './deepdata.js?v=13';
-import { Kit, sph, half, cyl, cone, tor, box, cap, OBJM, makeObj, rock } from './models.js?v=13';
-import { v2w, VW, VD, dispose } from './world.js?v=13';
-import { sfx } from './audio.js?v=13';
-import { fishes, swim } from './deep.js?v=13';
+import { ITEMS, OBJ } from './data.js?v=14';
+import { FOLK, SHINE } from './deepdata.js?v=14';
+import { Kit, sph, half, cyl, cone, tor, box, cap, OBJM, makeObj, rock } from './models.js?v=14';
+import { v2w, VW, VD, dispose } from './world.js?v=14';
+import { sfx } from './audio.js?v=14';
+import { fishes, swim } from './deep.js?v=14';
 let G, folk = [], schools = []; const M = Math, PI = M.PI, GOLD = '#ffd166', PEARL = '#fff4fa', MAR = '#eef2fa', SAND = '#eadcc0';
 export const freshTown = () => ({ town: [{ id: 9001, k: 't_col', x: 9, z: 12, r: 0 }, { id: 9002, k: 't_col', x: 18, z: 12, r: 0 }, { id: 9003, k: 't_kelp', x: 4, z: 6, r: 0 }, { id: 9004, k: 't_coral', x: 21, z: 5, r: 0 }], rub: [[6, 9], [7, 15], [10, 17], [17, 17], [20, 14], [22, 9], [18, 7], [9, 6], [4, 12], [24, 16], [12, 15], [16, 15]].map(([x, z], i) => ({ x, z, i })), shn: 0, tgift: {} });
 export const init = g => { G = g; };
