@@ -1,7 +1,7 @@
 // 3장 '단풍 골짜기'의 이름, 숫자, 지도, 이야기 글
-import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=15';
-import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=15';
-import { TALK, CHARM, SEEDOK } from './reefdata.js?v=15';
+import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=151';
+import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=151';
+import { TALK, CHARM, SEEDOK } from './reefdata.js?v=151';
 const items = { mapl: ['단풍잎', '#f0703a', 12], tick: ['축제 표', '#ffb03a', 0], sweetp: ['고구마', '#b0486a', 30], cabb: ['배추', '#a8d070', 25], grape: ['포도', '#8a5ac0', 30] };
 for (const k in items) { ITEMS[k] = items[k].slice(0, 2); if (items[k][2]) PRICE[k] = items[k][2]; }
 Object.assign(ITEMS, { s_sweetp: ['고구마 순', '#d8a0b0'], s_cabb: ['배추 씨앗', '#d0e0a8'], s_grape: ['포도 묘목', '#c0a8e0'] });

@@ -1,10 +1,10 @@
 // 2장 '산호 모래섬'의 진행: 배, 물길, 밀물, 새 적과 우두머리, 모래삽, 부적과 노래
 import * as T from 'three';
-import { ITEMS, CROPS, OBJ, NB, SKILLS } from './data.js?v=15';
-import { TALK, CHARM, SONGS, REEFNB, SEA } from './reefdata.js?v=15';
-import { Kit, sph, half, cyl, cone, tor, box, cap, mat, OBJM, sails, bigMill, wheel, palm, coralM, rock } from './models.js?v=15';
-import { t2w, w2t, v2w, dispose } from './world.js?v=15';
-import { sfx, note } from './audio.js?v=15';
+import { ITEMS, CROPS, OBJ, NB, SKILLS } from './data.js?v=151';
+import { TALK, CHARM, SONGS, REEFNB, SEA } from './reefdata.js?v=151';
+import { Kit, sph, half, cyl, cone, tor, box, cap, mat, OBJM, sails, bigMill, wheel, palm, coralM, rock } from './models.js?v=151';
+import { t2w, w2t, v2w, dispose } from './world.js?v=151';
+import { sfx, note } from './audio.js?v=151';
 let G; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), lerp = (a, b, t) => a + (b - a) * t, SAND = ['#f3dfa8', '#e0c388', '#fff3cf'], SEAC = ['#7fd3f5', '#d5f4ff', '#fff'];
 export const freshReef = () => ({ wat: { dug: [], sw: 0, on: [] }, charms: {}, charm: null, song: null, brave: 0, trea: null, xd: null });
 export const isSea = m => SEA.includes(m), charm = k => G.S.charm === k;

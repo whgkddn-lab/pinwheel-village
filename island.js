@@ -1,12 +1,12 @@
 // 가족 공동 섬: 열 명이 함께 꾸민다. 물건 하나하나를 칸 이름으로 따로 적으므로 동시에 놓아도 서로 지우지 않는다
 import * as T from 'three';
-import { ITEMS, OBJ } from './data.js?v=15';
-import { OUTFIT } from './lifedata.js?v=15';
-import { Kit, box, cyl, sph, cone, tor, rock, palm, roundTree, makeObj, person } from './models.js?v=15';
-import { v2w, dispose } from './world.js?v=15';
-import { HERO, wear } from './heroes.js?v=15';
-import * as family from './family.js?v=15';
-import { sfx } from './audio.js?v=15';
+import { ITEMS, OBJ } from './data.js?v=151';
+import { OUTFIT } from './lifedata.js?v=151';
+import { Kit, box, cyl, sph, cone, tor, rock, palm, roundTree, makeObj, person } from './models.js?v=151';
+import { v2w, dispose } from './world.js?v=151';
+import { HERO, wear } from './heroes.js?v=151';
+import * as family from './family.js?v=151';
+import { sfx } from './audio.js?v=151';
 let G; const M = Math, PI = M.PI, $ = q => document.querySelector(q), esc = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`), D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), won = n => `${n.toLocaleString()}냥`, A = family.api;
 export const MINE = 60, ALL = 400; // 한 사람이 놓는 수, 섬 전체
 export const STEP = [[40, '등불 길에 불이 켜졌어요', { coin: 400, star: 1 }, '등불 길에 불이 켜져요'], [120, '가운데에 분수가 솟았어요', { coin: 700, star: 1 }, '가운데에 분수가 솟아요'], [260, '불꽃놀이를 쏘아 올릴 수 있어요', { coin: 1100, star: 2 }, '불꽃놀이를 쏠 수 있어요'], [450, '황금 나무가 자랐어요', { coin: 1800, star: 3 }, '황금 나무가 자라요'], [700, '하늘에 무지개 다리가 걸렸어요', { coin: 3000, star: 5 }, '하늘에 무지개 다리가 걸려요']];

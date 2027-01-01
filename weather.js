@@ -1,11 +1,11 @@
 // 날씨와 명절: 날마다 바뀌는 비, 안개, 바람, 눈, 무지개와 진짜 달력에 맞춘 명절
 import * as T from 'three';
-import { ITEMS, OBJ } from './data.js?v=15';
-import { PRICE, DISH, FISH, OUTFIT } from './lifedata.js?v=15';
-import { OBJM, Kit, box, cyl, sph, cone, tor } from './models.js?v=15';
-import { dispose } from './world.js?v=15';
-import { sfx, rain } from './audio.js?v=15';
-import * as family from './family.js?v=15';
+import { ITEMS, OBJ } from './data.js?v=151';
+import { PRICE, DISH, FISH, OUTFIT } from './lifedata.js?v=151';
+import { OBJM, Kit, box, cyl, sph, cone, tor } from './models.js?v=151';
+import { dispose } from './world.js?v=151';
+import { sfx, rain } from './audio.js?v=151';
+import * as family from './family.js?v=151';
 let G; const M = Math, $ = q => document.querySelector(q), pick = a => a[M.random() * a.length | 0], won = n => `${n.toLocaleString()}냥`, Gl = { glow: 1 };
 export const WX = { sun: ['맑음', '오늘은 하늘이 맑아요'], rain: ['비', '오늘은 비가 와요. 밭이 저절로 젖고, 비 오는 날만 오는 물고기가 있어요'], fog: ['안개', '안개가 내려앉았어요. 안개 속에만 나오는 물고기가 있어요'], wind: ['바람', '바람이 세게 불어요. 바닷가로 날치가 뛰어와요'], snow: ['눈', '하늘에서 눈이 내려요. 눈 오는 날에만 오는 물고기가 있어요'], rbow: ['무지개', '비가 그치고 무지개가 떴어요. 무지개 끝에 무언가 반짝여요'] };
 // 날씨마다 마을에서 줍는 것

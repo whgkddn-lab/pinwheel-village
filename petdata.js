@@ -1,9 +1,9 @@
 // 동물 친구와 목장의 내용과 모양
 import * as T from 'three';
-import { ITEMS, OBJ } from './data.js?v=15';
-import { PRICE, DISH, OUTFIT } from './lifedata.js?v=15';
-import './landdata.js?v=15';
-import { OBJM, Kit, box, cyl, sph, cone, tor, house } from './models.js?v=15';
+import { ITEMS, OBJ } from './data.js?v=151';
+import { PRICE, DISH, OUTFIT } from './lifedata.js?v=151';
+import './landdata.js?v=151';
+import { OBJM, Kit, box, cyl, sph, cone, tor, house } from './models.js?v=151';
 // 옛 물건: 이름, 색, 값, 나오는 곳(v 마을, f 바람숲, r 산호섬, a 골짜기, n 눈고개, d 바닷속), 귀한 정도, 이야기
 export const RELIC = {
   q_coin: ['옛 엽전', '#c99a45', 60, 'v', 1, '가운데 네모난 구멍이 있어요. 할머니의 할머니가 쓰던 돈이래요'], q_marble: ['안개 유리구슬', '#a9b8f0', 90, 'v', 2, '들여다보면 아주 작은 마을이 보여요'], q_mask: ['웃는 나무 탈', '#b87a4a', 110, 'f', 1, '쓰면 저절로 어깨춤이 나와요'], q_arrow: ['돌 화살촉', '#8f98a0', 130, 'f', 2, '아주 오래전 숲에 살던 사람이 만들었어요'],

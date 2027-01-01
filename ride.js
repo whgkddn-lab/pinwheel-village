@@ -1,9 +1,9 @@
 // 탈것: 나무배, 돌고래, 무지개 물고기, 큰조개, 문어. 마을 앞바다 어디든 다닌다
-import { FISH } from './lifedata.js?v=15';
-import { Kit, box, cyl, sph, cone, tor } from './models.js?v=15';
-import { dispose } from './world.js?v=15';
-import * as land from './land.js?v=15';
-import { sfx } from './audio.js?v=15';
+import { FISH } from './lifedata.js?v=151';
+import { Kit, box, cyl, sph, cone, tor } from './models.js?v=151';
+import { dispose } from './world.js?v=151';
+import * as land from './land.js?v=151';
+import { sfx } from './audio.js?v=151';
 const M = Math, PI = M.PI, $ = s => document.querySelector(s); let G; export const init = g => { G = g; };
 export const FAR = [-33, 33, 14.8, 70]; // 배가 갈 수 있는 바다
 export const RIDE = {

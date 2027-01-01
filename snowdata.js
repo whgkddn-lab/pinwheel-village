@@ -1,7 +1,7 @@
 // 4장 '눈고개'의 이름, 숫자, 지도, 이야기 글
-import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=15';
-import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=15';
-import { TALK, CHARM, SEEDOK } from './reefdata.js?v=15';
+import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=151';
+import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=151';
+import { TALK, CHARM, SEEDOK } from './reefdata.js?v=151';
 const items = { snowc: ['눈꽃 결정', '#a8dcf5', 14], leek: ['대파', '#8fc878', 26], mush: ['표고버섯', '#a8704a', 32], gyul: ['귤', '#ff9a2e', 30] };
 for (const k in items) { ITEMS[k] = items[k].slice(0, 2); PRICE[k] = items[k][2]; }
 Object.assign(ITEMS, { s_leek: ['대파 모종', '#c8e0a8'], s_mush: ['버섯 종균', '#d8b898'], s_gyul: ['귤 묘목', '#ffc880'] });

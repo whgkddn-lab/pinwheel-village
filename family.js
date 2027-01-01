@@ -1,12 +1,12 @@
 // 가족 마을: 최대 열 명. 놀러 가기, 편지와 선물, 함께 짓는 바람탑, 낚시 대회, 특산물, 사진관
-import { PET } from './petdata.js?v=15';
-import { ITEMS, CROPS, OBJ } from './data.js?v=15';
-import { PRICE, FISH, OUTFIT } from './lifedata.js?v=15';
-import { Kit, box, cyl, sph, cone, tor, person, sails } from './models.js?v=15';
-import { v2w } from './world.js?v=15';
-import { HERO, wear, art } from './heroes.js?v=15';
-import { sfx } from './audio.js?v=15';
-import * as store from './save.js?v=15';
+import { PET } from './petdata.js?v=151';
+import { ITEMS, CROPS, OBJ } from './data.js?v=151';
+import { PRICE, FISH, OUTFIT } from './lifedata.js?v=151';
+import { Kit, box, cyl, sph, cone, tor, person, sails } from './models.js?v=151';
+import { v2w } from './world.js?v=151';
+import { HERO, wear, art } from './heroes.js?v=151';
+import { sfx } from './audio.js?v=151';
+import * as store from './save.js?v=151';
 const M = Math, PI = M.PI, $ = s => document.querySelector(s); let G; export const init = g => { G = g; };
 const KEY = 'AIzaSyDa4qleWnKyQmgZFODDxSNsBHLs_x5JUJY', URL_ = 'https://pinwheel-village-default-rtdb.asia-southeast1.firebasedatabase.app', MEM = 'pinwheel-family', MAX = 10;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), won = n => `${M.round(n).toLocaleString('ko')}냥`;

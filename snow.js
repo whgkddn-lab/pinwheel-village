@@ -1,13 +1,13 @@
 // 4장 '눈고개'의 진행: 열기구, 불씨 등불, 얼음판, 새 적과 우두머리, 온실과 온천, 별의 부탁
 import * as T from 'three';
-import { ITEMS, CROPS, OBJ, NB } from './data.js?v=15';
-import { SNOW, SNOWNB, SEASON } from './snowdata.js?v=15';
-import { Kit, sph, half, cyl, cone, tor, box, cap, OBJM, bigMill, snowpine } from './models.js?v=15';
-import { t2w, w2t, v2w, dispose } from './world.js?v=15';
-import { sfx, note } from './audio.js?v=15';
-import { charm, mounds } from './reef.js?v=15';
-import { wave } from './vale.js?v=15';
-import * as sled from './sled.js?v=15';
+import { ITEMS, CROPS, OBJ, NB } from './data.js?v=151';
+import { SNOW, SNOWNB, SEASON } from './snowdata.js?v=151';
+import { Kit, sph, half, cyl, cone, tor, box, cap, OBJM, bigMill, snowpine } from './models.js?v=151';
+import { t2w, w2t, v2w, dispose } from './world.js?v=151';
+import { sfx, note } from './audio.js?v=151';
+import { charm, mounds } from './reef.js?v=151';
+import { wave } from './vale.js?v=151';
+import * as sled from './sled.js?v=151';
 let G; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), lerp = (a, b, t) => a + (b - a) * t, ang = (a, b) => { let d = (a - b) % 6.2832; return d > PI ? d - 6.2832 : d < -PI ? d + 6.2832 : d; };
 const FIRE = ['#ff8a3a', '#ffe07a', '#ff5a3a'], ICE = ['#fff', '#d8f0ff', '#a8dcf5'], W1 = '#c98f5a', W2 = '#94623f', SN = '#e2ebfd';
 export const freshSnow = () => ({ melt: [], season: 0, stars: { d: 0, l: [], n: 0 }, sled: { n: 0, best: 0, d: 0 }, spa: 0, seedd: 0 });
