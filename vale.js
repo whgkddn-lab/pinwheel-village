@@ -1,13 +1,13 @@
 // 3장 '단풍 골짜기'의 진행: 산길, 갈고리, 종과 석상, 새 적과 우두머리, 차와 부탁
 import * as T from 'three';
-import { ITEMS, CROPS, OBJ, NB } from './data.js?v=7';
-import { VALENB, VALE, TEAS } from './valedata.js?v=7';
-import { TALK } from './reefdata.js?v=7';
-import { Kit, sph, half, cyl, cone, tor, box, cap, OBJM, bigMill, roundTree, person } from './models.js?v=7';
-import { t2w, w2t, v2w, dispose } from './world.js?v=7';
-import { sfx, note } from './audio.js?v=7';
-import { mounds } from './reef.js?v=7';
-import * as fest from './fest.js?v=7';
+import { ITEMS, CROPS, OBJ, NB } from './data.js?v=8';
+import { VALENB, VALE, TEAS } from './valedata.js?v=8';
+import { TALK } from './reefdata.js?v=8';
+import { Kit, sph, half, cyl, cone, tor, box, cap, OBJM, bigMill, roundTree, person } from './models.js?v=8';
+import { t2w, w2t, v2w, dispose } from './world.js?v=8';
+import { sfx, note } from './audio.js?v=8';
+import { mounds } from './reef.js?v=8';
+import * as fest from './fest.js?v=8';
 let G; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), lerp = (a, b, t) => a + (b - a) * t, ang = (a, b) => { let d = (a - b) % 6.2832; return d > PI ? d - 6.2832 : d < -PI ? d + 6.2832 : d; }, LEAF = ['#f0703a', '#ffb04a', '#e0482f', '#ffd166'];
 export const freshVale = () => ({ tea: null, fes: { n: 0, last: -9, on: 0, g: {}, best: {} } });
 export const isVale = m => VALE.includes(m), tea = k => G.S.tea?.d === G.S.day && G.S.tea.k === k;
@@ -94,7 +94,7 @@ export const midDue = () => { const m = MIDS[G.map]; return m && !G.mid && !G.S.
 export function arm(f) { f.t = 1.6; if (f.k === 'bear') f.leaf = 3; }
 export function startMid() { const [k, g] = MIDS[G.map], [x, z] = t2w(...G.W.find('M')[0]), f = G.addFoe(k, x + 1, z); G.setMid(f); arm(f); G.W.find(g).forEach(([a, b]) => G.W.block.add(a + ',' + b)); G.bossBar(MN[k]); G.tune(); if (G.S.f['met_' + k]) return; G.S.f['met_' + k] = 1;
   G.say(...{ stag: [['', '벼랑 끝의 바위가 우르르 흔들리고, 뿔이 나무만 한 사슴벌레가 내려앉는다.'], ['porong', '벼랑뿔사슴벌레야! 뿔에 단풍 열쇠가 걸려 있어.'], ['porong', '돌진할 때 벽 앞에서 피하면 뿔이 박힐 거야. 그때 갈고리를 걸어서 뒤집자!']], totem: [['', '등불이 하나씩 켜지고, 웃는 얼굴 셋이 차례로 눈을 뜬다.'], ['porong', '웃는 장승탑! 가람 씨의 북채를 입에 물고 있어.'], ['porong', '공격이 끝나면 입 하나가 빛나. 그때 갈고리를 걸어 당기면 와르르 무너질 거야!']], bear: [['', '산만큼 쌓인 낙엽이 숨을 쉰다. 낙엽 속에서 커다란 두 눈이 천천히 열린다.'], ['naru', '곰이… 풍차를 끌어안고 자고 있었어.'], ['porong', '낙엽 큰곰이야! 바람개비로 낙엽을 걷고, 두 발로 일어서면 갈고리로 넘어뜨리자!']] }[k]); }
-function wave(f, v = 6.5) { const x = f.x, z = f.z, m = new T.Mesh(new T.RingGeometry(.9, 1, 44).rotateX(-PI / 2), new T.MeshBasicMaterial({ color: '#ff7a48', transparent: true, opacity: .75, side: 2, depthWrite: false })); m.position.set(x, .09, z); G.scene.add(m); let did = 0; G.addFx(11 / v, (dt, e) => { const r = 1.2 + (e.T - e.t) * v; m.scale.setScalar(r); m.material.opacity = M.min(.75, e.t * 2); if (!did && M.abs(M.hypot(G.P.x - x, G.P.z - z) - r + .1) < .42 && f.hp > 0 && G.hurt(1, x, z)) did = 1; }, () => { G.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); }
+export function wave(f, v = 6.5, col = '#ff7a48') { const x = f.x, z = f.z, m = new T.Mesh(new T.RingGeometry(.9, 1, 44).rotateX(-PI / 2), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: .75, side: 2, depthWrite: false })); m.position.set(x, .09, z); G.scene.add(m); let did = 0; G.addFx(11 / v, (dt, e) => { const r = 1.2 + (e.T - e.t) * v; m.scale.setScalar(r); m.material.opacity = M.min(.75, e.t * 2); if (!did && M.abs(M.hypot(G.P.x - x, G.P.z - z) - r + .1) < .42 && f.hp > 0 && G.hurt(1, x, z)) did = 1; }, () => { G.scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); }
 export function tickMid(f, dt) { const { P, now } = G, d = D2(f, P), a = M.atan2(P.x - f.x, P.z - f.z), b = f.m.body; f.t -= dt; f.stun = M.max(0, f.stun - dt); f.hitT = M.max(0, (f.hitT || 0) - dt); b.rotation.set(0, 0, 0); b.position.y = 0; b.scale.setScalar(1); G.bossBar(null, f.hp / f.max); const rage = f.hp < f.max * .45 ? .76 : 1, face = k => f.dir += ang(a, f.dir) * (1 - M.exp(-dt * k)), go = v => G.slide(f, M.sin(f.dir) * v * dt, M.cos(f.dir) * v * dt, .9), idle = t => { f.st = 'idle'; f.t = t * rage; }, spots = (n, r0 = 2.4) => { f.pts = [[P.x, P.z]]; for (let i = 0; i < n; i++) { const q = i / n * 6.283 + M.random(), r = r0 + M.random() * 1.5; f.pts.push([P.x + M.sin(q) * r, P.z + M.cos(q) * r]); } f.pts.forEach(p => G.ring(p[0], p[1], 1.25, f.t)); }, fall = (c, n) => { sfx('boom'); G.shake(.5); for (const [x, z] of f.pts) { G.puff(x, .3, z, c, 14, 4, { up: 4 }); if (M.hypot(P.x - x, P.z - z) < 1.3) G.hurt(n, x, z); } }, dead = f.hp <= 0 || G.mode !== 'play';
   if (!dead && f.k === 'stag') { if (f.stun > 0) { b.rotation.z = PI + M.sin(now * 12) * .1; b.position.y = 1.15; }
     else if (f.st === 'idle') { face(3); const s = M.sin(now * .8) > 0 ? 1 : -1; G.slide(f, M.cos(f.dir) * 1.8 * s * dt, -M.sin(f.dir) * 1.8 * s * dt, .9); b.position.y = M.abs(M.sin(now * 9)) * .06; if (f.t <= 0) { const r = M.random(); f.st = f.last !== 'run' && r < .62 ? 'run' : d < 3.6 && r < .85 ? 'stomp' : f.last === 'rock' ? 'run' : 'rock'; f.last = f.st; f.go = 0; f.t = (f.st === 'run' ? .9 : f.st === 'rock' ? 1 : .75) * rage; f.dir = a; if (f.st === 'run') G.ring(f.x, f.z, 13, f.t, '#ff5a48', 2).m.rotation.y = a; if (f.st === 'stomp') G.ring(f.x, f.z, 3.4, f.t); if (f.st === 'rock') spots(rage < 1 ? 6 : 4); } }

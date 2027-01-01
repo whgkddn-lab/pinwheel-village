@@ -1,11 +1,11 @@
 // 마을 축제: 낙엽 잡기, 북치기, 요리 자랑, 축제 표 가게
 import * as T from 'three';
-import { ITEMS, NB } from './data.js?v=7';
-import { DISH, OUTFIT, ACC } from './lifedata.js?v=7';
-import { Kit, sph, cyl, cone, box } from './models.js?v=7';
-import { dispose } from './world.js?v=7';
-import { sfx, note } from './audio.js?v=7';
-import { drumM } from './vale.js?v=7';
+import { ITEMS, NB } from './data.js?v=8';
+import { DISH, OUTFIT, ACC } from './lifedata.js?v=8';
+import { Kit, sph, cyl, cone, box } from './models.js?v=8';
+import { dispose } from './world.js?v=8';
+import { sfx, note } from './audio.js?v=8';
+import { drumM } from './vale.js?v=8';
 let G; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], LEAF = ['#f0703a', '#ffb04a', '#e0482f', '#ffd166'];
 export const init = g => { G = g; };
 const GAP = 4, on = () => G.S.fes.on === G.S.day; let booths = [], leaf = null, danceT = 0;

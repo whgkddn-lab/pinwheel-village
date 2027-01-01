@@ -1,10 +1,10 @@
 // 2장 '산호 모래섬'의 진행: 배, 물길, 밀물, 새 적과 우두머리, 모래삽, 부적과 노래
 import * as T from 'three';
-import { ITEMS, CROPS, OBJ, NB, SKILLS } from './data.js?v=7';
-import { TALK, CHARM, SONGS, REEFNB, SEA } from './reefdata.js?v=7';
-import { Kit, sph, half, cyl, cone, tor, box, cap, mat, OBJM, sails, bigMill, wheel, palm, coralM, rock } from './models.js?v=7';
-import { t2w, w2t, v2w, dispose } from './world.js?v=7';
-import { sfx, note } from './audio.js?v=7';
+import { ITEMS, CROPS, OBJ, NB, SKILLS } from './data.js?v=8';
+import { TALK, CHARM, SONGS, REEFNB, SEA } from './reefdata.js?v=8';
+import { Kit, sph, half, cyl, cone, tor, box, cap, mat, OBJM, sails, bigMill, wheel, palm, coralM, rock } from './models.js?v=8';
+import { t2w, w2t, v2w, dispose } from './world.js?v=8';
+import { sfx, note } from './audio.js?v=8';
 let G; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), lerp = (a, b, t) => a + (b - a) * t, SAND = ['#f3dfa8', '#e0c388', '#fff3cf'], SEAC = ['#7fd3f5', '#d5f4ff', '#fff'];
 export const freshReef = () => ({ wat: { dug: [], sw: 0, on: [] }, charms: {}, charm: null, song: null, brave: 0, trea: null, xd: null });
 export const isSea = m => SEA.includes(m), charm = k => G.S.charm === k;
@@ -144,7 +144,7 @@ export function quest() { const { S } = G, n = S.nb; if (!S.f.boss || S.f.octo) 
 export async function housed(id) { const { S, P } = G; if (!TALK[id]) return; await G.say(...TALK[id].home); if (id === 'sora') { S.tools.shov = 1; S.cur = 'shov'; S.nb.sora.job = 'sea'; G.give({ s_chili: 6 }, P.x, P.z); sfx('level'); } if (id === 'dodam') { S.nb.dodam.job = 'coral'; G.give({ s_rice: 6 }, P.x, P.z); } if (id === 'haeum') { S.nb.haeum.job = 'song'; G.give({ s_pineap: 3 }, P.x, P.z); } }
 // 이웃이 해 주는 일
 export function talkOps(id) { if (id === 'dodam') return [['부적 굽기', charms]]; if (id === 'haeum') return [['노래 듣기', songs]]; if (id === 'sora') return [['배 타기', ferry]]; return []; }
-function charms() { const { S } = G; G.panel('도담의 부적', [{ html: '<p>부적은 하나만 달 수 있어요. 언제든 바꿔 달 수 있어요.</p>' }, ...Object.entries(CHARM).filter(([k]) => S.f.vale || !['c_leaf', 'c_echo'].includes(k)).map(([k, [n, d, c]]) => { const own = S.charms[k], on = S.charm === k; return { t: n + (on ? ' (다는 중)' : ''), d: own ? d : `${d}. 필요: ${G.costT(c)}`, b: own ? on ? '떼기' : '달기' : '굽기', off: !own && !G.can(c), fn: () => { if (!own) { G.pay(c); S.charms[k] = 1; S.charm = k; sfx('level'); G.toast(`${G.josa(n, '을', '를')} 달았어요`); } else S.charm = on ? null : k; S.hp = M.min(S.hp, G.maxHp()); G.hud(); charms(); G.save(); } }; })]); }
+function charms() { const { S } = G; G.panel('도담의 부적', [{ html: '<p>부적은 하나만 달 수 있어요. 언제든 바꿔 달 수 있어요.</p>' }, ...Object.entries(CHARM).filter(([k]) => (S.f.vale || !['c_leaf', 'c_echo'].includes(k)) && (S.f.snow || !['c_snow', 'c_star'].includes(k))).map(([k, [n, d, c]]) => { const own = S.charms[k], on = S.charm === k; return { t: n + (on ? ' (다는 중)' : ''), d: own ? d : `${d}. 필요: ${G.costT(c)}`, b: own ? on ? '떼기' : '달기' : '굽기', off: !own && !G.can(c), fn: () => { if (!own) { G.pay(c); S.charms[k] = 1; S.charm = k; sfx('level'); G.toast(`${G.josa(n, '을', '를')} 달았어요`); } else S.charm = on ? null : k; S.hp = M.min(S.hp, G.maxHp()); G.hud(); charms(); G.save(); } }; })]); }
 function songs() { const { S } = G; if (S.song?.d === S.day) return G.say(['haeum', `오늘은 벌써 "${SONGS[S.song.k][0]}"를 불렀어요. 목을 아껴야 내일도 부르죠.`]); G.panel('해음의 노래', [{ html: '<p>하루에 한 곡을 들을 수 있어요.</p>' }, ...Object.entries(SONGS).map(([k, [n, d]]) => ({ t: n, d, b: '듣기', fn: () => { G.leaveMenu(); sing(k); } }))]); }
 async function sing(k) { const { S, P } = G; S.song = { d: S.day, k }; ({ grow: [64, 67, 69, 72, 76, 74, 72], bond: [60, 64, 67, 72, 71, 67, 72], fish: [69, 72, 76, 79, 76, 72, 69], brave: [57, 57, 64, 69, 72, 76, 81] })[k].forEach((n, i) => setTimeout(() => note(n), i * 260)); for (let i = 0; i < 4; i++) G.puff(P.x, 1.4 + i * .4, P.z, ['#ffb8a8', '#ffe07a', '#a4e0d0'], 12, 3, { g: -1.4, l: 1.6 }); await G.say(['haeum', { grow: '흙 속의 작은 귀들아, 기지개를 켜렴.', bond: '모닥불 둘레에 앉은 것처럼, 조금 더 가까이.', fish: '물결아, 네 가장 예쁜 비늘을 보여 줘.', brave: '심장이 북이 되도록. 자, 다녀와요.' }[k]]); if (k === 'grow') grow(99); if (k === 'brave') S.brave = 180; if (k === 'bond') for (const id in S.nb) if (S.nb[id].s === 2) await G.befriend(id, 1); G.toast(SONGS[k][1]); G.save(); }
 function grow(n, inside) { const l = G.S.objs.filter(o => o.k === 'plot' && o.c && o.st < CROPS[o.c].days && (!inside || inside({ x: v2w(o.x, o.z)[0], z: v2w(o.x, o.z)[1] }, .5))).slice(0, n); l.forEach(o => { o.st++; const [x, z] = v2w(o.x, o.z); if (G.area === 'village') G.puff(x, .5, z, ['#b9f08c', '#ffe07a'], 6, 1.5); }); if (l.length && G.area === 'village') G.W.refresh(); return l.length; }
