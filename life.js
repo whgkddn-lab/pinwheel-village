@@ -1,12 +1,13 @@
 // 생활: 낚시, 요리, 가게, 옷, 집 안, 비행, 도감, 연애. 진행(main.js)이 넘겨준 G로 자료와 화면에 닿는다
+import { nearSea } from './land.js?v=10';
 import * as T from 'three';
-import { ITEMS, CROPS, OBJ, NB, FOOD, FOES, FR, LIKE, CHAT } from './data.js?v=9';
-import { PRICE, SEEDS, FISH, SHELL, DISH, WALLS, FLOORS, ROOMS, COZY, OUTFIT, ACC, HAIR, RODS, SKYF, AGE, LOVES, CONFESS, DATES, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=9';
-import { SEEDOK, TALK } from './reefdata.js?v=9';
-import { person, Kit, sph } from './models.js?v=9';
-import { v2w, w2t, dispose, VW, VD } from './world.js?v=9';
-import { house, sky, bounds, ISLES, SKYB, isOpen, friend, wings, stall, shellM, rodM } from './home.js?v=9';
-import { sfx, note } from './audio.js?v=9';
+import { ITEMS, CROPS, OBJ, NB, FOOD, FOES, FR, LIKE, CHAT } from './data.js?v=10';
+import { PRICE, SEEDS, FISH, SHELL, DISH, WALLS, FLOORS, ROOMS, COZY, OUTFIT, ACC, HAIR, RODS, SKYF, AGE, LOVES, CONFESS, DATES, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=10';
+import { SEEDOK, TALK } from './reefdata.js?v=10';
+import { person, Kit, sph } from './models.js?v=10';
+import { v2w, w2t, dispose, VW, VD } from './world.js?v=10';
+import { house, sky, bounds, ISLES, SKYB, isOpen, friend, wings, stall, shellM, rodM } from './home.js?v=10';
+import { sfx, note } from './audio.js?v=10';
 export { house, sky, bounds };
 Object.assign(ITEMS, { bouquet: ['별꽃 다발', '#ff9fc0'], ring: ['바람 반지', '#ffe07a'] });
 let G; const M = Math, $ = q => document.querySelector(q), clamp = (v, a, b) => M.max(a, M.min(b, v)), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), won = n => `${M.round(n).toLocaleString()}냥`;
@@ -51,7 +52,7 @@ export function gain(k) { const S = G.S, p = FISH[k] ? 'h_' : SHELL[k] ? 'b_' : 
 
 // ---------- 낚시 ----------
 let F = null; const rod = rodM(); rod.visible = false; const bob = (() => { const k = new Kit(); k.add(sph(10, 8), '#f0705a', [0, .08, 0], .13); k.add(sph(10, 8), '#fff', [0, 0, 0], .12); return k.build(false); })(), lineG = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]), cord = new T.Line(lineG, new T.LineBasicMaterial({ color: '#fff', transparent: true, opacity: .8 })); cord.frustumCulled = false;
-export function water() { const { S, P, W, area, map } = G; if (!S.rod || P.air || P.dead) return null; if (area === 'village') return P.z > 13.1 ? { x: P.x, z: 16.6, w: 'sea' } : null; if (area !== 'forest' || map === 'tower' || G.boss || G.mid || G.foes.some(f => f.hp > 0 && D2(f, P) < 7)) return null; let b = null, bd = 9; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; for (const r of [1.4, 2.2, 3]) { const x = P.x + M.sin(a) * r, z = P.z + M.cos(a) * r; if (W.at(...w2t(x, z)) === '~' && r < bd) { bd = r; b = { x: P.x + M.sin(a) * (r + .7), z: P.z + M.cos(a) * (r + .7), w: map === 'marsh' ? 'marsh' : map === 'reef' ? 'reef' : map === 'vale' ? 'vale' : map === 'snow' ? 'snow' : 'pond' }; } } } return b; }
+export function water() { const { S, P, W, area, map } = G; if (!S.rod || P.air || P.dead) return null; if (area === 'village') { if (P.z > 15) { const q = nearSea(P.x, P.z); return q && { x: q[0], z: q[1], w: 'sea' }; } return P.z > 13.1 && M.abs(P.x) < 14 ? { x: P.x, z: 16.6, w: 'sea' } : null; } if (area !== 'forest' || map === 'tower' || G.boss || G.mid || G.foes.some(f => f.hp > 0 && D2(f, P) < 7)) return null; let b = null, bd = 9; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; for (const r of [1.4, 2.2, 3]) { const x = P.x + M.sin(a) * r, z = P.z + M.cos(a) * r; if (W.at(...w2t(x, z)) === '~' && r < bd) { bd = r; b = { x: P.x + M.sin(a) * (r + .7), z: P.z + M.cos(a) * (r + .7), w: map === 'marsh' ? 'marsh' : map === 'reef' ? 'reef' : map === 'vale' ? 'vale' : map === 'snow' ? 'snow' : 'pond' }; } } } return b; }
 const isNight = () => G.S.t >= 18 || G.S.t < 6;
 export function choosePrey(w) { const S = G.S, n = isNight() ? 'n' : 'd', l = Object.keys(FISH).filter(k => FISH[k][2] === w && (!FISH[k][3] || FISH[k][3] === n)), wt = k => [0, 50, 24, 9, 2][FISH[k][4]] * (1 + (FISH[k][4] - 1) * (S.rod - 1) * .35) * (S.fish[k] ? 1 : 1.3) * (S.song?.d === S.day && S.song.k === 'fish' && FISH[k][4] > 1 ? 2.2 : 1); let r = M.random() * l.reduce((a, k) => a + wt(k), 0); for (const k of l) if ((r -= wt(k)) <= 0) return k; return l[0]; }
 export function fish(at) { const { P, S } = G; P.dir = M.atan2(at.x - P.x, at.z - P.z); P.st = 'idle'; P.kx = P.kz = 0; G.held.sickle.parent.add(rod); rod.visible = true; rod.rotation.x = 1.1; G.scene.add(bob, cord); F = { ph: 'cast', t: .55, at, hold: false, dips: 1 + (M.random() * 3 | 0) }; S.t = M.min(23.9, S.t + .2); G.setMode('fish'); sfx('swing'); $('#fRail').hidden = true; $('#fMsg').textContent = '던졌어요. 찌가 쑥 들어가면 바로 누르세요'; }
