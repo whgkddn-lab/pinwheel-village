@@ -1,5 +1,5 @@
 // 주인공 다섯. 이름은 모두 받침이 없어 대사의 '나루'를 그대로 바꿔 쓸 수 있다
-import { LOOKS } from './models.js?v=14';
+import { LOOKS } from './models.js?v=15';
 export const HERO = {
   naru: { n: '나루', t: '할머니의 낫을 물려받은 다정한 모험가', skirt: 1 },
   maru: { n: '마루', t: '말수는 적지만 누구보다 먼저 손을 내미는 사람', c: ['#35323c', '#68637a'], look: { skin: '#f3cba4', eye: '#4a3226', scarf: '#3f6098', style: 'messy' } },

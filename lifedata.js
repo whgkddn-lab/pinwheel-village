@@ -1,5 +1,5 @@
 // 생활 요소의 이름과 숫자: 작물, 물고기, 조개, 요리, 가구, 옷, 하늘, 연애
-import { ITEMS, CROPS, OBJ } from './data.js?v=14';
+import { ITEMS, CROPS, OBJ } from './data.js?v=15';
 ITEMS.coin = ['냥', '#ffc83d'];
 Object.assign(ITEMS, { s_carrot: ['당근 씨앗', '#f3c79a'], s_tomato: ['토마토 씨앗', '#f3a08c'], s_corn: ['옥수수 씨앗', '#f0dc8a'], s_melon: ['수박 씨앗', '#9fc77f'], carrot: ['당근', '#f5873c'], tomato: ['토마토', '#ea4b3c'], corn: ['옥수수', '#f7d34a'], melon: ['수박', '#3f9a55'] });
 Object.assign(CROPS, { carrot: { days: 2, give: 2 }, tomato: { days: 3, give: 3 }, corn: { days: 3, give: 2 }, melon: { days: 4, give: 2 } });

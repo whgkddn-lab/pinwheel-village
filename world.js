@@ -1,8 +1,8 @@
 // 마을과 숲의 땅. 땅바닥은 그림 한 장으로 칠하고 그 위에 물건을 세운다.
 import * as T from 'three';
-import { Kit, box, sph, cyl, roundTree, pine, rock, bush, rnd, bigMill, makeObj, crop, mat, tor, cone, palm, coralM, snowpine } from './models.js?v=14';
-import { OBJ, MAPS, CROPS } from './data.js?v=14';
-import * as land from './land.js?v=14';
+import { Kit, box, sph, cyl, roundTree, pine, rock, bush, rnd, bigMill, makeObj, crop, mat, tor, cone, palm, coralM, snowpine } from './models.js?v=15';
+import { OBJ, MAPS, CROPS } from './data.js?v=15';
+import * as land from './land.js?v=15';
 export const VW = 28, VD = 24, TS = 2, FW = 26;
 export let MAP = MAPS.forest, FD = MAP.length, mapId = 'forest'; export const setMap = id => { mapId = id; MAP = MAPS[id]; FD = MAP.length; };
 export const v2w = (cx, cz, w = 1, d = 1) => [cx + w / 2 - VW / 2, cz + d / 2 - VD / 2];

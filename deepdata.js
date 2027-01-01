@@ -1,7 +1,7 @@
 // 5장 '아틀란티스'의 이름, 숫자, 지도, 이야기 글
-import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=14';
-import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=14';
-import { TALK, CHARM, SEEDOK } from './reefdata.js?v=14';
+import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=15';
+import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=15';
+import { TALK, CHARM, SEEDOK } from './reefdata.js?v=15';
 const items = { lumi: ['빛조개', '#7ff0e0', 16], seaw: ['미역', '#4f9a6a', 30], seagr: ['바다포도', '#9be08a', 38], pmel: ['진주멜론', '#ffd8e8', 52] };
 for (const k in items) { ITEMS[k] = items[k].slice(0, 2); PRICE[k] = items[k][2]; }
 Object.assign(ITEMS, { s_seaw: ['미역 포자', '#9fd0a8'], s_seagr: ['바다포도 줄기', '#c8f0b8'], s_pmel: ['진주멜론 씨앗', '#ffe8f0'] });

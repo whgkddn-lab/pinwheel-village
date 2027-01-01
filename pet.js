@@ -1,11 +1,11 @@
 // 동물 친구와 목장의 진행: 데려오기, 함께 다니기, 숨은 보물, 숲에서 돕기, 먹이 주고 얻기
 import * as T from 'three';
-import { ITEMS, OBJ } from './data.js?v=14';
-import { PET, PETN, BOND, BONDT, ANIM, ANN, RELIC, petM, animM, boxM } from './petdata.js?v=14';
-import { Kit, sph, cone, box } from './models.js?v=14';
-import { v2w, dispose } from './world.js?v=14';
-import * as family from './family.js?v=14';
-import { sfx } from './audio.js?v=14';
+import { ITEMS, OBJ } from './data.js?v=15';
+import { PET, PETN, BOND, BONDT, ANIM, ANN, RELIC, petM, animM, boxM } from './petdata.js?v=15';
+import { Kit, sph, cone, box } from './models.js?v=15';
+import { v2w, dispose } from './world.js?v=15';
+import * as family from './family.js?v=15';
+import { sfx } from './audio.js?v=15';
 let G; const M = Math, $ = q => document.querySelector(q), pick = a => a[M.random() * a.length | 0], D2 = (a, b) => M.hypot(a.x - b.x, a.z - b.z), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`), angD = (a, b) => { const d = (a - b) % 6.2832; return d > M.PI ? d - 6.2832 : d < -M.PI ? d + 6.2832 : d; };
 const J = (w, a, b) => G.josa(w, a, b), won = n => `${n.toLocaleString()}냥`;
 export const freshPet = () => ({ pets: [], pw: null, dig: null, ranch: [], pex: 0 });
