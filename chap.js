@@ -1,9 +1,9 @@
 // 2장부터 4장까지의 진행을 하나로 묶어 main.js에 건넨다
-import * as reef from './reef.js?v=10';
-import * as vale from './vale.js?v=10';
-import * as snow from './snow.js?v=10';
+import * as reef from './reef.js?v=11';
+import * as vale from './vale.js?v=11';
+import * as snow from './snow.js?v=11';
 let G; const V = m => vale.isVale(m), N = m => snow.isSnow(m), ALL = [reef, vale, snow];
-export { TALK } from './reefdata.js?v=10';
+export { TALK } from './reefdata.js?v=11';
 export const freshReef = () => ({ ...reef.freshReef(), ...vale.freshVale(), ...snow.freshSnow() }), isSea = m => reef.isSea(m) || V(m) || N(m), isVale = V, isSnow = N, isSub = m => ['canal', 'tide', 'cliff', 'shrine', 'lake', 'obs', 'slope'].includes(m), charm = reef.charm, tea = vale.tea, hook = vale.hook, ember = snow.ember, onIce = snow.onIce, spa = snow.spa, dig = reef.dig, walled = reef.walled, shield = reef.shield, target = vale.target;
 export const isKind = k => reef.isKind(k) || vale.isKind(k) || snow.isKind(k), isMid = k => reef.isMid(k) || vale.isMid(k) || snow.isMid(k), mesh = k => reef.mesh(k) || vale.mesh(k) || snow.mesh(k);
 const of = f => snow.isKind(f.k) ? snow : vale.isKind(f.k) ? vale : reef;

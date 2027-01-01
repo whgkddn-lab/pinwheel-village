@@ -102,7 +102,7 @@ export function crop(type, st) { const k = new Kit(), G = '#5fae5f', L = '#8fd07
 // ---------- 인물 ----------
 const eye = (k, x, c = '#4a3040', y = .02, s = 1) => { k.add(sph(10, 8), c, [x, y, .335], [.052 * s, .088 * s, .035]); k.add(sph(6, 5), '#fff', [x + .016, y + .035, .366], [.018, .024, .012]); };
 export const LOOKS = {
-  naru: { skin: '#ffe0c4', hair: '#f2bd5e', hair2: '#ffdf93', top: '#fff2d8', leg: '#8a5f43', shoe: '#6b4634', scarf: '#ff6f5e', eye: '#23756e', style: 'braid', skirt: '#fff2d8', belt: '#a2653f' },
+  naru: { skin: '#ffe0c4', hair: '#f2bd5e', hair2: '#ffdf93', top: '#fff2d8', leg: '#8a5f43', shoe: '#6b4634', scarf: '#ff6f5e', eye: '#23756e', style: 'braid', hero: 1, skirt: '#fff2d8', belt: '#a2653f' },
   duri: { skin: '#fbd3ac', hair: '#8a5234', hair2: '#b5764a', top: '#f4c14d', leg: '#4d6a9e', shoe: '#6b4634', eye: '#4a3020', style: 'messy', bib: '#4d6a9e', hat: 1, big: 1.12 },
   ara: { skin: '#f8d2b0', hair: '#b5324a', hair2: '#e0596a', top: '#fffaf0', leg: '#4a4656', shoe: '#38343f', eye: '#a2601c', style: 'pony', bib: '#6d4a3a', skirt: '#6d4a3a' },
   sora: { skin: '#f0bd90', hair: '#1f8f98', hair2: '#6fd8d4', top: '#ffffff', leg: '#33456f', shoe: '#6b4634', scarf: '#f0605a', eye: '#b8761c', style: 'bob', skirt: '#33456f', belt: '#ffd166' },
@@ -129,6 +129,8 @@ export function person(id, over) { const L = over ? { ...LOOKS[id], ...over } : 
   if (L.style === 'messy') [[-.28, .3, 0, .8], [-.1, .4, .05, .3], [.12, .41, .02, -.3], [.3, .28, 0, -.9], [0, .36, -.25, 0]].forEach(([x, y, z, r]) => h.add(cone(8), H, [x, y, z], [.11, .2, .11], [0, 0, r], H2));
   if (L.style === 'pony') { h.add(tor(.35), '#ffd166', [0, .32, -.27], [.075, .075, .08], [.9, 0, 0]);[[.36, -.42, .15], [.2, -.55, .16], [0, -.6, .14], [-.2, -.58, .1], [-.36, -.52, .06]].forEach(([y, z, s]) => h.add(sph(10, 8), H, [0, y, z], [s, .16, s], [0, 0, 0], H2)); }
   if (L.style === 'tied') { h.add(sph(8, 6), '#8d5fb5', [0, -.18, -.34], .07);[-.3, -.42, -.54].forEach((y, i) => h.add(sph(10, 8), H, [0, y, -.38], [.095 - i * .02, .1, .08], [0, 0, 0], H2)); }
+  if (L.style === 'curl') { for (let i = 0; i < 9; i++) { const a = 1.05 + i * .52; [0, 1].forEach(j => h.add(sph(10, 8), H, [Math.sin(a) * (.37 + j * .02), .06 - j * .2, Math.cos(a) * .34 - .05], [.13, .13, .13], [0, 0, 0], H2)); } [[-.2, .34, .05], [.02, .4, .04], [.22, .33, .03], [-.08, .36, -.2], [.14, .36, -.2]].forEach(p => h.add(sph(10, 8), H, p, .15, [0, 0, 0], H2)); }
+  if (L.style === 'tail') { h.add(sph(8, 6), '#3f9a90', [0, -.12, -.4], .065);[[-.22, .11], [-.36, .09], [-.48, .06]].forEach(([y, r], i) => h.add(sph(10, 8), H, [i * .03, y, -.45 - i * .02], [r, .11, r], [.3, 0, 0], H2)); [[-.24, .36, .1, .7], [.04, .42, .05, .1], [.26, .34, .06, -.7]].forEach(([x, y, z, r]) => h.add(cone(8), H, [x, y, z], [.1, .2, .1], [-.25, 0, r], H2)); }
   if (L.style === 'bob') { [-.3, -.1, .12, .3].forEach((x, i) => h.add(sph(10, 8), H, [x, -.17, -.2 + Math.abs(x) * .4], [.17, .2, .17], [0, 0, x * .4], H2)); h.add(sph(8, 6), '#f0605a', [.3, .24, .16], [.07, .05, .04]); }
   if (L.style === 'long') { for (let i = 0; i < 5; i++) { const x = (i - 2) * .15;[0, 1, 2, 3].forEach(j => h.add(sph(10, 8), H, [x * (1 + j * .12) + Math.sin(j * 1.6 + i) * .03, -.08 - j * .17, -.28 - j * .02], [.12, .15, .1], [0, 0, 0], H2)); } [-.36, .36].forEach(x => [0, 1, 2].forEach(j => h.add(sph(8, 6), H, [x, -.18 - j * .15, .04], [.075, .13, .08], [0, 0, 0], H2))); }
   if (L.band) h.add(cyl(1, 18), L.band, [0, .16, -.04], [.4, .08, .385], [-.12, 0, 0]);
@@ -148,7 +150,7 @@ export function person(id, over) { const L = over ? { ...LOOKS[id], ...over } : 
   const limb = (c, c2, l, r) => { const k = new Kit(); k.add(cap(1.2), c, [0, -l / 2, 0], [r, l / 3.2, r]); k.add(sph(8, 6), c2, [0, -l, .01], r * 1.15); const g = new T.Group(); g.add(k.build()); return g; };
   const aL = limb(L.top, L.skin, .27, .07), aR = limb(L.top, L.skin, .27, .07), lL = limb(L.leg, L.shoe, .24, .085), lR = limb(L.leg, L.shoe, .24, .085);
   aL.position.set(-.225, .66, 0); aR.position.set(.225, .66, 0); lL.position.set(-.105, .33, 0); lR.position.set(.105, .33, 0); body.add(aL, aR, lL, lR);
-  const hand = new T.Group(); hand.position.y = -.28; aR.add(hand); let tail; if (L.scarf && id === 'naru') { const k = new Kit(); k.add(box(.16, .05, .55, .02), L.scarf, [0, 0, -.27]); tail = k.build(); tail.position.set(.06, .72, -.13); tail.rotation.x = -.5; body.add(tail); }
+  const hand = new T.Group(); hand.position.y = -.28; aR.add(hand); let tail; if (L.scarf && L.hero) { const k = new Kit(); k.add(box(.16, .05, .55, .02), L.scarf, [0, 0, -.27]); tail = k.build(); tail.position.set(.06, .72, -.13); tail.rotation.x = -.5; body.add(tail); }
   root.scale.setScalar(L.big || 1); return { root, body, head, aL, aR, lL, lR, hand, tail, id }; }
 export function tool(id) { const k = new Kit(); if (id === 'sickle') { k.add(cyl(1, 8), WOOD2, [0, .1, 0], [.04, .55, .04]); k.add(tor(.13, 3.5), '#e8f2f6', [.06, .62, 0], [.3, .34, .14], [0, 0, -.6], { top: '#fff' }); k.add(tor(.3), '#ffd166', [0, .36, 0], [.05, .05, .06], [Math.PI / 2, 0, 0]); }
   if (id === 'umb') { k.add(cyl(1, 8), WOOD2, [0, .1, 0], [.03, .9, .03]); k.add(cone(10), '#5cb7e6', [0, .52, 0], [.13, .62, .13], [0, 0, 0], { top: '#a5e2ff' }); }
