@@ -1,14 +1,14 @@
 import * as T from 'three';
-import './reefdata.js?v=8';
-import './valedata.js?v=8';
-import './snowdata.js?v=8';
-import { ITEMS, CROPS, TOOLS, UPG, DMG, OBJ, WARM, NB, JOBS, FOOD, ASKS, CHAT, SKILLS, FR, LIKE, BOND, MAPS, RULES, BLESS, FOES, towerMap } from './data.js?v=8';
-import { person, snowpine, tool, openUmb, foe as foeMesh, porong, Kit, sph, cyl, cone, box, tor, glow, makeObj, ghostOk, ghostNo, palm, roundTree, rock, bush, mat, sails } from './models.js?v=8';
-import { village, forest, v2w, t2w, w2t, VW, VD, TS, dispose, setMap, FD, MAP } from './world.js?v=8';
-import { sfx, music, wake, setMute, isMuted } from './audio.js?v=8';
-import * as store from './save.js?v=8';
-import * as life from './life.js?v=8';
-import * as reef from './chap.js?v=8';
+import './reefdata.js?v=9';
+import './valedata.js?v=9';
+import './snowdata.js?v=9';
+import { ITEMS, CROPS, TOOLS, UPG, DMG, OBJ, WARM, NB, JOBS, FOOD, ASKS, CHAT, SKILLS, FR, LIKE, BOND, MAPS, RULES, BLESS, FOES, towerMap } from './data.js?v=9';
+import { person, snowpine, tool, openUmb, foe as foeMesh, porong, Kit, sph, cyl, cone, box, tor, glow, makeObj, ghostOk, ghostNo, palm, roundTree, rock, bush, mat, sails } from './models.js?v=9';
+import { village, forest, v2w, t2w, w2t, VW, VD, TS, dispose, setMap, FD, MAP } from './world.js?v=9';
+import { sfx, music, wake, setMute, isMuted } from './audio.js?v=9';
+import * as store from './save.js?v=9';
+import * as life from './life.js?v=9';
+import * as reef from './chap.js?v=9';
 const $ = q => document.querySelector(q), app = $('#app'), M = Math, clamp = (v, a, b) => M.max(a, M.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, dist = (a, b) => M.hypot(a.x - b.x, a.z - b.z), angD = (a, b) => { let d = (a - b) % 6.2832; return d > M.PI ? d - 6.2832 : d < -M.PI ? d + 6.2832 : d; }, pick = a => a[M.random() * a.length | 0], esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 44032; return w + (c >= 0 && c % 28 && !(a === '으로' && c % 28 === 8) ? a : b); };
 
@@ -63,7 +63,7 @@ function warmth() { const old = WARM.filter(w => S.warm >= w).length; S.warm = S
 
 // ---------- 대화 ----------
 let talkNext = null, typing = null;
-function line(who, text, opts) { return new Promise(res => { const before = mode; setMode('talk'); const im = $('#talk img'), n = who === 'naru' ? '나루' : who === 'porong' ? '포롱' : NB[who]?.n || ''; im.hidden = who === 'porong' || !who || im.bad === who; im.onerror = () => { im.hidden = true; im.bad = who; }; if (!im.hidden && !im.src.endsWith(`${who}.webp`)) { im.src = `./art/${who}.webp`; im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; } $('#who').textContent = n; $('#who').hidden = !n; $('#who').className = who === 'porong' ? 'up' : ''; const tx = $('#txt'), op = $('#opts'), nx = $('#say .next'); op.innerHTML = ''; tx.textContent = ''; nx.hidden = true; let i = 0; clearInterval(typing);
+function line(who, text, opts) { return new Promise(res => { const before = mode; setMode('talk'); const im = $('#talk img'), n = who === 'naru' ? '나루' : who === 'porong' ? '포롱' : NB[who]?.n || ''; im.hidden = who === 'porong' || !who || im.bad === who; const art = who === 'naru' ? `o_${life.look}` : who; im.onerror = () => { im.hidden = true; im.bad = who; }; if (!im.hidden && !im.src.endsWith(`/${art}.webp`)) { im.src = `./art/${art}.webp`; im.style.animation = 'none'; im.offsetWidth; im.style.animation = ''; } $('#who').textContent = n; $('#who').hidden = !n; $('#who').className = who === 'porong' ? 'up' : ''; const tx = $('#txt'), op = $('#opts'), nx = $('#say .next'); op.innerHTML = ''; tx.textContent = ''; nx.hidden = true; let i = 0; clearInterval(typing);
   const done = () => { clearInterval(typing); typing = null; tx.textContent = text; if (opts) { opts.forEach((o, j) => { const b = document.createElement('button'); b.textContent = o; b.onclick = e => { e.stopPropagation(); sfx('tap'); talkNext = null; res(j); }; op.append(b); }); talkNext = null; } else { nx.hidden = false; talkNext = () => { sfx('tap'); talkNext = null; res(0); }; } };
   typing = setInterval(() => { i += 1; tx.textContent = text.slice(0, i); if (i % 3 === 0) sfx('talk'); if (i >= text.length) done(); }, 24); talkNext = done; }); }
 async function say(...l) { for (const [w, t] of l) await line(w, t); setMode('play'); }
