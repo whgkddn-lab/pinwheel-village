@@ -1,10 +1,10 @@
 // 하늬의 썰매 타기: 저절로 내려가고 왼쪽, 오른쪽으로만 움직인다
 import * as T from 'three';
-import { Kit, sph, cyl, cone, box } from './models.js?v=12';
-import { snowpine, rock } from './models.js?v=12';
-import { t2w, w2t, dispose, MAP } from './world.js?v=12';
-import { sfx, note } from './audio.js?v=12';
-import { sledM } from './snow.js?v=12';
+import { Kit, sph, cyl, cone, box } from './models.js?v=13';
+import { snowpine, rock } from './models.js?v=13';
+import { t2w, w2t, dispose, MAP } from './world.js?v=13';
+import { sfx, note } from './audio.js?v=13';
+import { sledM } from './snow.js?v=13';
 let G, R = null, items = [], sl = null; const M = Math, PI = M.PI, clamp = (v, a, b) => M.max(a, M.min(b, v));
 export const init = g => { G = g; };
 const mid = q => { const z = M.round(q), r = MAP[clamp(z, 0, MAP.length - 1)], a = r.indexOf('.'), b = r.lastIndexOf('.'); return t2w((a + b) / 2, z)[0]; };

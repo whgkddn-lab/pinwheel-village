@@ -1,8 +1,8 @@
 // 땅 고치기: 바다 쪽 섬들, 개간, 메우기, 물길, 다리. 칸은 마을과 같은 자(v2w)를 쓴다.
 import * as T from 'three';
-import { Kit, box, cyl, sph, roundTree, pine, palm, snowpine, rock, rnd } from './models.js?v=12';
-import { VW, VD, v2w } from './world.js?v=12';
-import { OBJ } from './data.js?v=12';
+import { Kit, box, cyl, sph, roundTree, pine, palm, snowpine, rock, rnd } from './models.js?v=13';
+import { VW, VD, v2w } from './world.js?v=13';
+import { OBJ } from './data.js?v=13';
 const M = Math, P = 20; export const X0 = -6, X1 = 34, Z1 = 62, SEA = 27; // 칸 범위. SEA부터 바다
 export const ISLES = [{ n: '조개섬', x: 10, z: 33, a: 5, b: 3.3, q: 'shell' }, { n: '큰숲섬', x: 25, z: 38, a: 7, b: 5.2, q: 'wood' }, { n: '바위섬', x: 0, z: 42, a: 5.2, b: 4.8, q: 'rock' }, { n: '별섬', x: 13, z: 53, a: 8.6, b: 5.8, q: 'wood' }, { n: '꼬마섬', x: 29, z: 55, a: 3.3, b: 3, q: 'shell' }];
 const hash = (x, z) => { const s = M.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - M.floor(s); }, BASE = new Map();
