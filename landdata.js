@@ -1,7 +1,7 @@
 // 땅 고치기와 새 건물의 내용과 모양
-import { ITEMS, OBJ } from './data.js?v=11';
-import { PRICE, DISH, FISH } from './lifedata.js?v=11';
-import { OBJM, box, cyl, sph, cone, tor, house } from './models.js?v=11';
+import { ITEMS, OBJ } from './data.js?v=12';
+import { PRICE, DISH, FISH } from './lifedata.js?v=12';
+import { OBJM, box, cyl, sph, cone, tor, house } from './models.js?v=12';
 ITEMS.egg = ['달걀', '#ffe9c8']; PRICE.egg = 16; DISH.d_egg = { n: '폭신한 달걀말이', c: '#ffd95a', cost: { egg: 3 }, p: 74, heal: 5 }; ITEMS.d_egg = ['폭신한 달걀말이', '#ffd95a']; PRICE.d_egg = 74;
 const L = (n, cost, t) => ({ n, w: 1, d: 1, warm: 0, tab: '땅', cost, flat: 1, land: 1, need: 'landok', t });
 Object.assign(OBJ, { l_clear: L('개간하기', {}, '나무와 바위를 치우고 재료를 얻어요'), l_soil: L('흙으로 메우기', { coin: 15 }, '물이나 모래를 풀밭으로 바꿔요'), l_sand: L('모래로 메우기', { coin: 10 }, '물이나 풀밭을 모래밭으로 바꿔요'), l_dig: L('물길 파기', {}, '땅을 파서 물을 채우고 다리를 거둬요'), l_plank: L('나무다리', { wood: 3 }, '물 위에 놓으면 저절로 이어져요'), l_stone: L('돌다리', { stone: 4 }, '물 위에 놓으면 저절로 이어져요') });

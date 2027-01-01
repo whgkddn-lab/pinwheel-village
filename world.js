@@ -1,8 +1,8 @@
 // 마을과 숲의 땅. 땅바닥은 그림 한 장으로 칠하고 그 위에 물건을 세운다.
 import * as T from 'three';
-import { Kit, box, sph, cyl, roundTree, pine, rock, bush, rnd, bigMill, makeObj, crop, mat, tor, cone, palm, coralM, snowpine } from './models.js?v=11';
-import { OBJ, MAPS, CROPS } from './data.js?v=11';
-import * as land from './land.js?v=11';
+import { Kit, box, sph, cyl, roundTree, pine, rock, bush, rnd, bigMill, makeObj, crop, mat, tor, cone, palm, coralM, snowpine } from './models.js?v=12';
+import { OBJ, MAPS, CROPS } from './data.js?v=12';
+import * as land from './land.js?v=12';
 export const VW = 28, VD = 24, TS = 2, FW = 26;
 export let MAP = MAPS.forest, FD = MAP.length, mapId = 'forest'; export const setMap = id => { mapId = id; MAP = MAPS[id]; FD = MAP.length; };
 export const v2w = (cx, cz, w = 1, d = 1) => [cx + w / 2 - VW / 2, cz + d / 2 - VD / 2];
@@ -37,7 +37,7 @@ export function village(S) { land.use(S); const PL = PAL[S.season | 0], tone = (
   const me = { g, mill, occ, objs: new Map(), solids: [], refresh() { // 놓은 물건을 저장 자료와 맞춘다
       const keep = new Set(); this.solids = [];
       for (const o of S.objs) { const D = OBJ[o.k], w = o.r % 2 ? D.d : D.w, d = o.r % 2 ? D.w : D.d, [x, z] = v2w(o.x, o.z, w, d), key = o.id + o.k, mk = key + (o.lv || ''); keep.add(key); let m = this.objs.get(key); if (m && m.userData.mk !== mk) { dispose(m); m = null; } if (!m) { m = makeObj(o.k + (o.lv || ''), o.id); m.userData.mk = mk; this.objs.set(key, m); g.add(m); } m.userData.o = o; m.position.set(x, land.height(x, z), z); m.rotation.y = -o.r * Math.PI / 2;
-        if (o.k === 'plot') { const st = o.c ? (o.st >= CROPS[o.c].days ? 9 : o.st) : -1, q = o.c + st + !!o.wet; if (m.userData.q !== q) { m.userData.q = q; const old = m.getObjectByName('crop'); old && dispose(old); if (o.c) { const n = crop(o.c, st); n.name = 'crop'; m.add(n); } m.children[0].material = o.wet ? wetMat : mat; const rc = m.getObjectByName('rich'); if (!!rc !== !!o.rich) { if (rc) dispose(rc); else { const q = new Kit();[[-.34, .3], [.34, -.32], [.36, .33], [-.35, -.3]].forEach(([a, b]) => q.add(sph(6, 5), '#ffd98a', [a, .19, b], [.07, .05, .07])); const n = q.build(); n.name = 'rich'; m.add(n); } } } }
+        if (o.k === 'plot') { const st = o.c ? (o.st >= CROPS[o.c].days ? 9 : o.st) : -1, q = o.c + st + !!o.wet; if (m.userData.q !== q) { m.userData.q = q; const old = m.getObjectByName('crop'); old && dispose(old); if (o.c) { const n = crop(o.c, st, CROPS[o.c].sp); n.name = 'crop'; m.add(n); } m.children[0].material = o.wet ? wetMat : mat; const rc = m.getObjectByName('rich'); if (!!rc !== !!o.rich) { if (rc) dispose(rc); else { const q = new Kit();[[-.34, .3], [.34, -.32], [.36, .33], [-.35, -.3]].forEach(([a, b]) => q.add(sph(6, 5), '#ffd98a', [a, .19, b], [.07, .05, .07])); const n = q.build(); n.name = 'rich'; m.add(n); } } } }
         else if (o.k === 'arch') { const sx = o.r % 2 ? 0 : 1.2, sz = o.r % 2 ? 1.2 : 0; this.solids.push([x - sx, z - sz, .15, .15], [x + sx, z + sz, .15, .15]); }
         else if (!D.flat) { const small = { tree: .22, startree: .22, lamp: .2, pin: .1, mapt: .22, silkl: .16, scare: .2, kitep: .16, icel: .24, telesc: .2, snowm: .3, wtree: .5 }[o.k]; this.solids.push([x, z, small || w / 2 - .12, small || d / 2 - .12]); } }
       for (const [key, m] of this.objs) if (!keep.has(key)) { dispose(m); this.objs.delete(key); }

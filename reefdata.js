@@ -1,6 +1,6 @@
 // 2장 '산호 모래섬'의 이름, 숫자, 지도, 이야기 글
-import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=11';
-import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, ROOMS, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=11';
+import { ITEMS, CROPS, TOOLS, UPG, OBJ, WARM, NB, JOBS, ASKS, CHAT, SKILLS, LIKE, BOND, MAPS, FOES } from './data.js?v=12';
+import { PRICE, SEEDS, FISH, DISH, OUTFIT, ACC, HAIR, ROOMS, AGE, LOVES, CONFESS, DATE, PROPOSE, VOW, SPOUSE, LOVER } from './lifedata.js?v=12';
 const items = { coral: ['산호', '#ff8f86', 12], pineap: ['파인애플', '#f2b632', 74], chili: ['고추', '#e0402f', 21], rice: ['쌀', '#f3ead0', 26] };
 for (const k in items) { ITEMS[k] = items[k].slice(0, 2); PRICE[k] = items[k][2]; }
 Object.assign(ITEMS, { s_pineap: ['파인애플 씨앗', '#e0c070'], s_chili: ['고추 씨앗', '#f0a090'], s_rice: ['볍씨', '#d8c98a'] });
